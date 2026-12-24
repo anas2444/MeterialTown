@@ -25,3 +25,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #8fc3ea; tou
 #phone div { height: 100%; border-radius: 6px; background: url("title.jpg") 40% 50% / cover; }
 @keyframes turn { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (orientation: portrait) { .mobile #turn { display: flex; } }
+
+/* iPhone in Safari: how to get full screen */
+.hint { display: none; box-sizing: border-box; padding: 10px 18px; border-radius: 16px; background: rgba(255,248,236,.94); color: #3d2413; text-align: center; font-weight: normal; line-height: 1.35; }
+.nofull .hint { display: block; }
+.hint svg { width: 1.2em; height: 1.2em; vertical-align: -.2em; fill: none; stroke: #0a7aff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#loading .hint { position: absolute; left: 50%; top: 10px; width: min(88vw, 640px); margin: 0; transform: translateX(-50%); font-size: 16px; }
+#turn .hint { margin: 34px 20px 0; max-width: 420px; font-size: 18px; }

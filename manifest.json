@@ -1,0 +1,11 @@
+{
+  "name": "Material Playground",
+  "short_name": "Materials",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#8fc3ea",
+  "theme_color": "#8fc3ea",
+  "icons": [ { "src": "TemplateData/icon-192.png", "sizes": "192x192", "type": "image/png" } ]
+}
