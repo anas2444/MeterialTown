@@ -5,25 +5,17 @@
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Material Playground</title>
     <link rel="icon" type="image/png" href="TemplateData/icon.png">
-    <!-- iPhone: opened from the Home Screen the game has no browser bars -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="TemplateData/icon-180.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Materials">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
     <canvas id="game" tabindex="-1"></canvas>
     <div id="loading">
-      <p class="hint">Grown-ups: for full screen, tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M8 10H6v11h12V10h-2"/></svg> then &ldquo;Add to Home Screen&rdquo;, and open the game from there.</p>
       <div id="plank">
         <div id="track"><div id="fill"></div><img id="train" src="TemplateData/train.png" alt=""></div>
         <div id="message"></div>
       </div>
     </div>
-    <div id="turn"><div id="phone"><div></div></div><p>Turn me sideways!</p><p class="hint">Grown-ups: for full screen, tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M8 10H6v11h12V10h-2"/></svg> then &ldquo;Add to Home Screen&rdquo;, and open the game from there.</p></div>
+    <div id="turn"><div id="phone"><div></div></div><p>Turn me sideways!</p></div>
     <script>
       var canvas = document.getElementById("game"), loading = document.getElementById("loading");
 
@@ -44,9 +36,6 @@
       var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       if (mobile) {
         document.documentElement.className = "mobile";
-        // Safari on iPhone has no full screen for web pages; there the grown-up is told about the Home Screen.
-        var fromHome = navigator.standalone || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
-        if (!document.documentElement.requestFullscreen && !fromHome) document.documentElement.className += " nofull";
         var lock = function () {
           try {
             var p = screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape");
