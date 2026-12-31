@@ -57,9 +57,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/10d62b66a64887dbfd9eba8fcb2b7d93.data.unityweb",
+        dataUrl: buildUrl + "/4b0cc1144439f411c231812d9f41dbe1.data.unityweb",
         frameworkUrl: buildUrl + "/37e6b6def439e402611aab270f4bb09c.framework.js.unityweb",
-        codeUrl: buildUrl + "/88af58d9b69cc5b7d38176de63adb919.wasm.unityweb",
+        codeUrl: buildUrl + "/7848caf8afd13a6e770975c49d6800b6.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MaterialTown",
         productName: "Material Playground",
@@ -76,7 +76,7 @@
           return;
         }
         var script = document.createElement("script");
-        script.src = buildUrl + "/7803fc1fbfab29bc5ebb155bd1d3bc69.loader.js";
+        script.src = buildUrl + "/142b85b042c1a216326fd1499e2184f3.loader.js";
         script.onerror = function () { problem("The game could not be loaded. Please check the internet and load the page again."); };
         script.onload = function () {
           createUnityInstance(canvas, config, show).then(function () {
