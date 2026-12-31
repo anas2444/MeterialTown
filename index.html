@@ -10,10 +10,13 @@
   <body>
     <canvas id="game" tabindex="-1"></canvas>
     <div id="loading">
+      <img id="logo" src="TemplateData/logo.png" alt="Spaxio, beyond the reality">
+      <h1>Material Playground</h1>
       <div id="plank">
-        <div id="track"><div id="fill"></div><img id="train" src="TemplateData/train.png" alt=""></div>
+        <div id="track"><div id="fill"></div><img id="robot" src="TemplateData/robot.png" alt=""></div>
         <div id="message"></div>
       </div>
+      <div id="venture"><img src="TemplateData/ethoguest.png" alt="Ethoguest"><span>The venture of<br>Ethoguest UK Limited</span></div>
     </div>
     <div id="turn"><div id="phone"><div></div></div><p>Turn me sideways!</p></div>
     <script>
@@ -21,7 +24,7 @@
 
       function show(p) {
         document.getElementById("fill").style.width = 100 * p + "%";
-        document.getElementById("train").style.left = 100 * p + "%";
+        document.getElementById("robot").style.left = 100 * p + "%";
       }
 
       // For the grown-up: only shown when the game cannot start.
@@ -29,6 +32,7 @@
         var m = document.getElementById("message");
         m.textContent = text;
         m.className = "on";
+        document.getElementById("venture").style.display = "none";
       }
 
       // Phones and tablets: the game is always played sideways. The first tap makes it full screen and locks it
@@ -53,9 +57,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/dd9d3eb7fdbda7f7e6a67388624c3079.data.unityweb",
-        frameworkUrl: buildUrl + "/681d375d8e6c5b46236457d45650127b.framework.js.unityweb",
-        codeUrl: buildUrl + "/4f77ee88c97b221cffb5f831090c8718.wasm.unityweb",
+        dataUrl: buildUrl + "/10d62b66a64887dbfd9eba8fcb2b7d93.data.unityweb",
+        frameworkUrl: buildUrl + "/37e6b6def439e402611aab270f4bb09c.framework.js.unityweb",
+        codeUrl: buildUrl + "/88af58d9b69cc5b7d38176de63adb919.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MaterialTown",
         productName: "Material Playground",
@@ -72,7 +76,7 @@
           return;
         }
         var script = document.createElement("script");
-        script.src = buildUrl + "/b8dcf10ce22a3c045c42538d6c86f89d.loader.js";
+        script.src = buildUrl + "/7803fc1fbfab29bc5ebb155bd1d3bc69.loader.js";
         script.onerror = function () { problem("The game could not be loaded. Please check the internet and load the page again."); };
         script.onload = function () {
           createUnityInstance(canvas, config, show).then(function () {

@@ -1,27 +1,29 @@
-html, body { margin: 0; height: 100%; overflow: hidden; background: #8fc3ea; touch-action: none; -webkit-user-select: none; user-select: none; }
-#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #8fc3ea; }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: block; src: url("Poppins-SemiBold.ttf"); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0e26; touch-action: none; -webkit-user-select: none; user-select: none; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #0a0e26; }
 
-#loading { position: fixed; inset: 0; background: #8fc3ea url("title.jpg") 38% 50% / cover no-repeat; transition: opacity .6s; font-family: "Baloo 2", "Comic Sans MS", "Trebuchet MS", sans-serif; }
+#loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #2a1b5e 0, #0a0e26 62%); transition: opacity .6s; font-family: "Poppins", "Trebuchet MS", sans-serif; font-weight: 600; }
 #loading.gone { opacity: 0; pointer-events: none; }
+#logo { height: min(36vh, 44vw, 270px); width: auto; margin-top: -8vh; }
+#loading h1 { margin: 2vh 16px 5vh; font-size: min(9vh, 7.5vw, 64px); line-height: 1.4; text-align: center; font-weight: 600; color: transparent; background: linear-gradient(90deg, #a97bff, #2fd3ea); -webkit-background-clip: text; background-clip: text; }
 
-/* a wooden plank with a track in it; the train drives along as the game loads */
-#plank { position: absolute; left: 50%; bottom: 7%; width: min(78vw, 760px); transform: translateX(-50%); box-sizing: border-box; padding: 20px 46px;
-  border-radius: 22px; border: 5px solid #5b3a22; background: repeating-linear-gradient(2deg, #c08a55 0 7px, #b98250 7px 11px, #c5905b 11px 19px); box-shadow: 0 8px 18px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.35); }
-#track { position: relative; height: 24px; border-radius: 12px; background: #6b4529; box-shadow: inset 0 3px 6px rgba(0,0,0,.5); }
-#fill { height: 100%; width: 0; border-radius: 12px; background: linear-gradient(#ffd96a, #f5ac1f); transition: width .3s linear; }
-#train { position: absolute; left: 0; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; transition: left .3s linear; animation: chug .7s ease-in-out infinite alternate; }
-@keyframes chug { from { transform: translateY(2px) rotate(-3deg); } to { transform: translateY(-4px) rotate(3deg); } }
+/* the robot rides along the bar as the game loads */
+#plank { width: min(74vw, 640px); }
+#track { position: relative; height: min(16px, 4vh); border-radius: 8px; background: #33416b; }
+#fill { height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #7c3aed, #2fd3ea); transition: width .3s linear; }
+#robot { position: absolute; left: 0; top: 50%; width: min(64px, 13vh); height: min(64px, 13vh); transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 3px #8b5cf6; transition: left .3s linear; }
 
-#message { display: none; margin-top: 22px; text-align: center; font-size: 20px; line-height: 1.35; color: #3d2413; }
+/* the company behind it */
+#venture { position: absolute; left: 0; right: 0; bottom: 3.5vh; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: min(3.6vh, 17px); line-height: 1.35; color: #c6d0e6; }
+#venture img { height: min(13vh, 62px); width: auto; }
+
+#message { display: none; margin-top: 44px; text-align: center; font-size: 20px; line-height: 1.35; color: #fff; }
 #message.on { display: block; }
 
-/* a tablet held upright: keep the whole name in view */
-@media (orientation: portrait) { #loading { background-position: 30% 50%; } }
-
 /* phones and tablets held upright: ask to turn them */
-#turn { display: none; position: fixed; inset: 0; z-index: 10; background: #8fc3ea; flex-direction: column; align-items: center; justify-content: center; font-family: "Baloo 2", "Comic Sans MS", "Trebuchet MS", sans-serif; }
-#turn p { margin: 48px 16px 0; font-size: 34px; font-weight: bold; text-align: center; color: #3d2413; }
-#phone { width: 110px; height: 200px; box-sizing: border-box; padding: 20px 9px; border-radius: 20px; background: #4a2f1c; box-shadow: 0 8px 18px rgba(0,0,0,.3); animation: turn 2.6s ease-in-out infinite; }
-#phone div { height: 100%; border-radius: 6px; background: url("title.jpg") 40% 50% / cover; }
+#turn { display: none; position: fixed; inset: 0; z-index: 10; background: #0a0e26; flex-direction: column; align-items: center; justify-content: center; font-family: "Poppins", "Trebuchet MS", sans-serif; }
+#turn p { margin: 48px 16px 0; font-size: 34px; font-weight: 600; text-align: center; color: #fff; }
+#phone { width: 110px; height: 200px; box-sizing: border-box; padding: 20px 9px; border-radius: 20px; background: #33416b; animation: turn 2.6s ease-in-out infinite; }
+#phone div { height: 100%; border-radius: 6px; background: url("robot.png") 50% 50% / contain no-repeat #1a1440; }
 @keyframes turn { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (orientation: portrait) { .mobile #turn { display: flex; } }
