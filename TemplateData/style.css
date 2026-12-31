@@ -4,7 +4,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0e26; tou
 
 #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #2a1b5e 0, #0a0e26 62%); transition: opacity .6s; font-family: "Poppins", "Trebuchet MS", sans-serif; font-weight: 600; }
 #loading.gone { opacity: 0; pointer-events: none; }
-#logo { height: min(36vh, 44vw, 270px); width: auto; margin-top: -8vh; }
+#logo { height: min(10vh, 12vw, 70px); width: auto; margin-top: -6vh; }
 #loading h1 { margin: 2vh 16px 5vh; font-size: min(9vh, 7.5vw, 64px); line-height: 1.4; text-align: center; font-weight: 600; color: transparent; background: linear-gradient(90deg, #a97bff, #2fd3ea); -webkit-background-clip: text; background-clip: text; }
 
 /* the robot rides along the bar as the game loads */
@@ -14,8 +14,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0e26; tou
 #robot { position: absolute; left: 0; top: 50%; width: min(64px, 13vh); height: min(64px, 13vh); transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 3px #8b5cf6; transition: left .3s linear; }
 
 /* the company behind it */
-#venture { position: absolute; left: 0; right: 0; bottom: 3.5vh; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: min(3.6vh, 17px); line-height: 1.35; color: #c6d0e6; }
-#venture img { height: min(13vh, 62px); width: auto; }
+#venture { position: absolute; left: 0; right: 0; bottom: 3.5vh; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: min(3vh, 13px); line-height: 1.35; color: #c6d0e6; }
+#venture img { height: min(6vh, 26px); width: auto; }
 
 #message { display: none; margin-top: 44px; text-align: center; font-size: 20px; line-height: 1.35; color: #fff; }
 #message.on { display: block; }
